@@ -54,8 +54,10 @@ export async function validateChangelog(changelogPath = 'CHANGELOG.md', checkUpd
         message: 'Changelog cannot be empty'
       },
       {
-        test: content.includes('# Change Log'),
-        message: 'Changelog must have a "Change Log" header'
+        // Accept either spelling. Keep a Changelog 1.0.0 used `# Change Log`,
+        // 1.1.0 uses `# Changelog`; both should pass validation.
+        test: /^# (Change Log|Changelog)\b/m.test(content),
+        message: 'Changelog must have a "Change Log" or "Changelog" header'
       },
       {
         test: /## \[\d+\.\d+\.\d+\]/.test(content),

@@ -95,3 +95,29 @@ test('validates unreleased sections are not all empty', async () => {
   await fs.writeFile('CHANGELOG.md', emptyUnreleasedChangelog);
   await expect(() => validateChangelog()).rejects.toThrow();
 });
+
+test('accepts the Keep a Changelog 1.1.0 "# Changelog" header (no space)', async () => {
+  const newSpec = `# Changelog
+
+All notable changes to this project will be documented in this file.
+
+## [Unreleased]
+
+### Added
+- New feature pending
+
+### Changed
+- Updated documentation
+
+### Fixed
+- Fixed a bug
+
+## [1.0.0] - 2023-12-20
+### Added
+- Initial release
+`;
+
+  await fs.writeFile('CHANGELOG.md', newSpec);
+  const result = await validateChangelog();
+  expect(result).toBe(true);
+});
